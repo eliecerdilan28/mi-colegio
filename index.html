@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Colegio Técnico "LA PRIMERA"</title>
+   
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+   <style>
+       /* ==========================================================================
+          VARIABLES Y DISEÑO BASE
+          ========================================================================== */
+       :root {
+           --primary-color: #065d17;
+           --primary-light: #75847a;
+           --secondary-color: #8a0f08;
+           --accent-color: #6c110e;
+           --text-dark: #550a0a;
+           --text-light: #b1bac3;
+           --bg-light: #969ca6;
+           --card-shadow: 0 10px 30px rgba(91, 139, 107, 0.948);
+           --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+       }
+
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+       }
+
+       body {
+           font-family: 'Open Sans', sans-serif;
+           background-color: var(--bg-light);
+           color: var(--text-dark);
+           overflow-x: hidden;
+           display: flex;
+           flex-direction: column;
+           min-height: 100vh;
+       }
+
+       h1, h2, h3, h4 {
+           font-family: 'Montserrat', sans-serif;
+           font-weight: 700;
+       }
+
+       .container {
+           max-width: 1200px;
+           margin: 0 auto;
+           padding: 0 25px;
+           width: 100%;
+       }
+
+       .main-wrapper {
+           flex: 1;
+       }
+
+       /* ==========================================================================
+          LÓGICA DE PÁGINAS (OCULTAR/MOSTRAR)
+          ========================================================================== */
+       .page-section {
+           display: none; /* Por defecto ocultamos todo */
+           animation: fadeIn 0.4s ease-in-out;
+           padding: 60px 0;
+       }
+
+       .page-section.active-page {
+           display: block; /* Solo se ve la que tenga esta clase */
+       }
+
+       /* ==========================================================================
+          HEADER Y NAVBAR COMPACTA
+          ========================================================================== */
+       header {
+           background-color: var(--primary-color);
+           color: var(--text-light);
+           padding: 15px 0;
+           border-bottom: 4px solid var(--secondary-color);
+       }
+
+       header .header-flex {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+       }
+
+       .logo-area h1 {
+           font-size: 1.8rem;
+           letter-spacing: 1px;
+       }
+
+       .logo-area span {
+           color: var(--secondary-color);
+       }
+
+       nav {
+           background-color: white;
+           box-shadow: 0 4px 12px rgba(68, 176, 38, 0.732);
+           position: sticky;
+           top: 0;
+           z-index: 1000;
+       }
+
+       nav .nav-flex {
+           display: flex;
+           justify-content: center;
+       }
+
+       nav a {
+           color: var(--text-dark);
+           text-decoration: none;
+           padding: 20px 25px;
+           font-weight: 600;
+           font-size: 0.95rem;
+           transition: var(--transition-smooth);
+           position: relative;
+           cursor: pointer;
+           user-select: none;
+       }
+
+       nav a::after {
+           content: '';
+           position: absolute;
+           bottom: 0;
+           left: 50%;
+           width: 0;
+           height: 3px;
+           background-color: var(--primary-light);
+           transition: var(--transition-smooth);
+           transform: translateX(-50%);
+       }
+
+       nav a:hover::after, nav a.active::after {
+           width: 100%;
+       }
+
+       nav a:hover, nav a.active {
+           color: var(--primary-light);
+           background-color: rgba(6, 30, 52, 0.02);
+       }
+
+       /* ==========================================================================
+          SECCIÓN INICIO (HERO)
+          ========================================================================== */
+       #inicio {
+           padding: 0;
+       }
+
+       .hero {
+           background: linear-gradient(135deg, rgba(40, 119, 46, 0.95) 0%, rgba(39, 108, 23, 0.85) 100%), 
+                       url('download.png') no-repeat center center/cover;
+           color: white;
+           padding: 120px 0;
+           text-align: center;
+           clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+       }
+
+       .hero h2 {
+           font-size: 3rem;
+           margin-bottom: 20px;
+       }
+
+       .hero p {
+           font-size: 1.2rem;
+           max-width: 700px;
+           margin: 0 auto 30px auto;
+           opacity: 0.9;
+       }
+
+       .btn-cta {
+           background-color: var(--secondary-color);
+           color: var(--primary-color);
+           padding: 12px 30px;
+           border-radius: 50px;
+           text-decoration: none;
+           font-weight: 700;
+           box-shadow: 0 4px 15px rgba(244, 211, 94, 0.4);
+           transition: var(--transition-smooth);
+           display: inline-block;
+           cursor: pointer;
+       }
+
+       .btn-cta:hover {
+           transform: translateY(-3px);
+           box-shadow: 0 6px 20px rgba(244, 211, 94, 0.6);
+       }
+
+       /* ==========================================================================
+          COLEGIO (MISIÓN / VISIÓN)
+          ========================================================================== */
+       .section-title {
+           text-align: center;
+           margin-bottom: 40px;
+           font-size: 2.2rem;
+           position: relative;
+           padding-bottom: 15px;
+       }
+
+       .section-title::after {
+           content: '';
+           position: absolute;
+           bottom: 0;
+           left: 50%;
+           transform: translateX(-50%);
+           width: 60px;
+           height: 4px;
+           background-color: var(--accent-color);
+           border-radius: 2px;
+       }
+
+       .grid-mision-vision {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+           gap: 30px;
+       }
+
+       .mv-card {
+           background: white;
+           padding: 40px;
+           border-radius: 12px;
+           box-shadow: var(--card-shadow);
+           transition: var(--transition-smooth);
+           border-top: 5px solid var(--primary-color);
+           text-align: center;
+       }
+
+       .mv-card:hover {
+           transform: translateY(-5px);
+           box-shadow: 0 15px 35px rgba(11, 101, 17, 0.792);
+       }
+
+       .mv-card .icon-wrapper {
+           width: 70px;
+           height: 70px;
+           background-color: rgba(33, 101, 19, 0.737);
+           color: var(--primary-color);
+           border-radius: 50%;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           font-size: 1.8rem;
+           margin: 0 auto 25px auto;
+       }
+
+       .mv-card h3 {
+           margin-bottom: 15px;
+           font-size: 1.5rem;
+       }
+
+       /* ==========================================================================
+          ESTILOS DE CONTENIDO INTERNO
+          ========================================================================== */
+       .content-box {
+           background: white;
+           padding: 35px;
+           border-radius: 12px;
+           box-shadow: var(--card-shadow);
+       }
+
+       .activity-item {
+           display: flex;
+           align-items: center;
+           gap: 20px;
+           padding: 20px 0;
+           border-bottom: 1px solid #edf2f7;
+       }
+
+       .activity-item:last-child { border-bottom: none; }
+
+       .activity-date {
+           background: var(--primary-light);
+           color: white;
+           padding: 10px;
+           border-radius: 8px;
+           text-align: center;
+           min-width: 65px;
+           font-weight: bold;
+           font-size: 0.85rem;
+           line-height: 1.2;
+       }
+
+       .info-board {
+           background: #fffdf5;
+           border-left: 5px solid var(--secondary-color);
+           padding: 25px;
+           border-radius: 4px;
+           margin-bottom: 20px;
+       }
+
+       .info-board:last-child { margin-bottom: 0; }
+
+       .info-tag {
+           background-color: var(--accent-color);
+           color: white;
+           padding: 3px 10px;
+           border-radius: 20px;
+           font-size: 0.75rem;
+           font-weight: bold;
+           display: inline-block;
+           margin-bottom: 10px;
+       }
+
+       /* ==========================================================================
+          FORMULARIOS / CONSULTA
+          ========================================================================== */
+       .form-section {
+           background: white;
+           padding: 45px;
+           border-radius: 12px;
+           box-shadow: var(--card-shadow);
+       }
+
+       .form-grid {
+           display: grid;
+           grid-template-columns: 1fr 1fr;
+           gap: 20px;
+       }
+
+       @media (max-width: 768px) {
+           .form-grid { grid-template-columns: 1fr; }
+       }
+
+       .form-group {
+           display: flex;
+           flex-direction: column;
+           gap: 8px;
+           margin-bottom: 15px;
+       }
+
+       .form-group.full-width {
+           grid-column: span 2;
+       }
+
+       @media (max-width: 768px) {
+           .form-group.full-width { grid-column: span 1; }
+       }
+
+       label {
+           font-weight: 600;
+           font-size: 0.9rem;
+       }
+
+       input, select, textarea {
+           padding: 12px 15px;
+           border: 2px solid #e2e8f0;
+           border-radius: 8px;
+           font-size: 1rem;
+           font-family: inherit;
+           transition: var(--transition-smooth);
+       }
+
+       input:focus, select:focus, textarea:focus {
+           outline: none;
+           border-color: var(--primary-light);
+           box-shadow: 0 0 0 4px rgba(26, 86, 140, 0.1);
+       }
+
+       .btn-submit {
+           background-color: var(--primary-color);
+           color: white;
+           border: none;
+           padding: 14px 30px;
+           font-size: 1rem;
+           font-weight: 700;
+           border-radius: 8px;
+           cursor: pointer;
+           transition: var(--transition-smooth);
+           width: 100%;
+       }
+
+       .btn-submit:hover {
+           background-color: var(--primary-light);
+           transform: translateY(-2px);
+       }
+
+       .success-alert {
+           display: none;
+           background-color: #45ad5d;
+           color: #256334;
+           padding: 15px;
+           border-radius: 8px;
+           margin-top: 20px;
+           text-align: center;
+           font-weight: 600;
+       }
+
+       /* ==========================================================================
+          FOOTER
+          ========================================================================== */
+       footer {
+           background-color: #174803;
+           color: #a0aec0;
+           padding: 40px 0;
+           text-align: center;
+           font-size: 0.9rem;
+           margin-top: auto;
+       }
+
+       footer p { margin-bottom: 10px; }
+       footer .socials {
+           display: flex;
+           justify-content: center;
+           gap: 15px;
+           margin-top: 15px;
+       }
+
+       footer .socials a {
+           color: #a0aec0;
+           font-size: 1.2rem;
+           transition: var(--transition-smooth);
+       }
+
+       footer .socials a:hover { color: var(--secondary-color); }
+
+       /* Animación */
+       @keyframes fadeIn {
+           from { opacity: 0; transform: translateY(8px); }
+           to { opacity: 1; transform: translateY(0); }
+       }
+   </style>
+</head>
+<body>
+
+   <header>
+       <div class="container header-flex">
+           <div class="logo-area">
+               <h1><i class="fa-solid fa-graduation-cap"></i> Colegio <span>LA PRIMERA</span></h1>
+           </div>
+           <div>
+               <small><i class="fa-solid fa-phone"></i> +591 2 2222222 | <i class="fa-solid fa-envelope"></i> info@laprimera.edu</small>
+           </div>
+       </div>
+   </header>
+
+   <nav>
+       <div class="container nav-flex">
+           <a id="btn-inicio" class="active" onclick="navegarA('inicio')"><i class="fa-solid fa-house"></i> Inicio</a>
+           <a id="btn-colegio" onclick="navegarA('colegio')"><i class="fa-solid fa-school"></i> Colegio</a>
+           <a id="btn-actividades" onclick="navegarA('actividades')"><i class="fa-solid fa-calendar-days"></i> Actividades</a>
+           <a id="btn-panel" onclick="navegarA('panel')"><i class="fa-solid fa-chalkboard-user"></i> Panel Informativo</a>
+           <a id="btn-consultas" onclick="navegarA('consultas')"><i class="fa-solid fa-wpforms"></i> Consultas</a>
+       </div>
+   </nav>
+
+   <div class="main-wrapper">
+
+       <section id="inicio" class="page-section active-page">
+           <div class="hero">
+               <div class="container">
+                   <h2>Bienvenidos a la Excelencia Educativa</h2>
+                   <p>Forjando el camino del conocimiento, los valores y el éxito profesional en nuestra comunidad.</p>
+                   <a class="btn-cta" onclick="navegarA('consultas')">Hacer una Consulta <i class="fa-solid fa-arrow-right"></i></a>
+               </div>
+           </div>
+       </section>
+
+       <section id="colegio" class="page-section">
+           <div class="container">
+               <h2 class="section-title">Nuestra Institución</h2>
+               <div class="grid-mision-vision">
+                   <div class="mv-card">
+                       <div class="icon-wrapper"><i class="fa-solid fa-bullseye"></i></div>
+                       <h3>Misión</h3>
+                       <p>Formar integralmente a niños y jóvenes mediante metodologías innovadoras, un cuerpo docente de primer nivel y un entorno que potencia sus talentos humanos y científicos.</p>
+                   </div>
+                   <div class="mv-card">
+                       <div class="icon-wrapper"><i class="fa-solid fa-eye"></i></div>
+                       <h3>Visión</h3>
+                       <p>Ser reconocidos para el año 2030 como la institución educativa líder de la región por nuestro enfoque global, tecnológico y nuestro compromiso inquebrantable con la sociedad.</p>
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <section id="actividades" class="page-section">
+           <div class="container">
+               <div class="content-box">
+                   <h3 style="margin-bottom: 25px;"><i class="fa-solid fa-star" style="color: var(--accent-color);"></i> Cronograma de Actividades</h3>
+                   
+                   <div class="activity-item">
+                       <div class="activity-date">JUL<br>31</div>
+                       <div>
+                           <h4>ANIVERSARIO DEL COLEGIO</h4>
+                           <p style="font-size: 0.9rem; color: rgb(75, 73, 73);">Nuestra institución se viste de gala esta semana para conmemorar un año más de trayectoria educativa. Invitamos a toda la comunidad estudiantil a participar de los actos cívicos, ferias y actividades culturales programadas. ¡Felicitaciones a todos!</p>
+                       </div>
+                   </div>
+
+                   <div class="activity-item">
+                       <div class="activity-date">JUL<br>31</div>
+                       <div>
+                           <h4>✨ COMUNICADO DE ANIVERSARIO: DESFILE DE TEAS NOCTURNO ✨</h4>
+                           <p style="font-size: 0.9rem; color: #666;">Con motivo de celebrar un año más de vida institucional, los invitamos cordialmente a acompañarnos en nuestro Solemne Desfile de Teas Nocturno 🏮🔥, un evento lleno de civismo, luz y tradición.</p>
+                       </div>
+                   </div>
+
+                   <div class="activity-item">
+                       <div class="activity-date">SEP<br>21</div>
+                       <div>
+                           <h4>¡Feliz Día del Estudiante! 🎉</h4>
+                           <p style="font-size: 0.9rem; color: #666;">La Dirección, el plantel docente y administrativo de nuestra institución envían un afectuoso saludo a todos nuestros queridos estudiantes en su día. Gracias por ser el motor, la alegría y la razón de ser de nuestras aulas. Su esfuerzo constante y su energía nos inspiran a seguir buscando la excelencia cada día.
+                            Les recordamos que este 21 de septiembre celebraremos su día de manera especial. No tendremos clases regulares, sino una jornada de agasajo general en sus respectivas aulas, seguida de nuestro gran Festival Cultural de Talentos en el patio principal.</p>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <section id="panel" class="page-section">
+           <div class="container">
+               <div class="content-box">
+                   <h3 style="margin-bottom: 25px;"><i class="fa-solid fa-bullhorn" style="color: var(--primary-color);"></i> Panel Informativo</h3>
+                   
+                   <div class="info-board">
+                       <span class="info-tag">URGENTE</span>
+                       <h4>Entrega de Boletines</h4>
+                       <p style="font-size: 0.9rem; margin-top: 5px;">Este viernes se llevará a cabo la junta de padres para la entrega de reportes del segundo trimestre. Horarios por curso en plataforma.</p>
+                   </div>
+
+                   <div class="info-board" style="border-left-color: var(--accent-color);">
+                       <span class="info-tag" style="background-color: var(--primary-light);">AVISO</span>
+                       <h4>Inscripciones Abiertas</h4>
+                       <p style="font-size: 0.9rem; margin-top: 5px;">Se habilita el proceso de reserva de plaza para la gestión correspondiente al siguiente ciclo lectivo.</p>
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <section id="consultas" class="page-section">
+           <div class="container">
+               <div class="form-section">
+                   <h2 class="section-title">Formularios de Consulta Profesional</h2>
+                   <p style="text-align: center; margin-bottom: 30px; color: #666;">Comuníquese directamente con el plantel administrativo o el tutor asignado.</p>
+                   
+                   <form id="contactForm">
+                       <div class="form-grid">
+                           <div class="form-group">
+                               <label for="nombre"><i class="fa-solid fa-user"></i> Nombre Completo</label>
+                               <input type="text" id="nombre" required placeholder="Juan Pérez">
+                           </div>
+                           <div class="form-group">
+                               <label for="correo"><i class="fa-solid fa-envelope"></i> Correo de Contacto</label>
+                               <input type="email" id="correo" required placeholder="correo@ejemplo.com">
+                           </div>
+                           <div class="form-group full-width">
+                               <label for="profesor"><i class="fa-solid fa-user-tie"></i> Dirigido a (Profesor / Área)</label>
+                               <select id="profesor" required>
+                                   <option value="" disabled selected>Seleccione un destinatario...</option>
+                                   <option value="dir">Dirección Académica</option>
+                                   <option value="prof_mat">Prof. Carlos Mendoza (Matemáticas)</option>
+                                   <option value="prof_lit">Prof. Ana María Silva (Lenguaje)</option>
+                                   <option value="prof_cie">Prof. Jorge Ramos (Ciencias Naturales)</option>
+                               </select>
+                           </div>
+                           <div class="form-group full-width">
+                               <label for="mensaje"><i class="fa-solid fa-comment-dots"></i> Motivo de la Consulta</label>
+                               <textarea id="mensaje" rows="5" required placeholder="Escriba su consulta o el trámite que requiere detalladamente..."></textarea>
+                           </div>
+                       </div>
+                       <button type="submit" class="btn-submit">Enviar Formulario Electrónico</button>
+                   </form>
+                   
+                   <div id="successMessage" class="success-alert">
+                       <i class="fa-solid fa-circle-check"></i> ¡El formulario se envió correctamente! El docente o el área correspondiente se pondrá en contacto con usted a la brevedad.
+                   </div>
+               </div>
+           </div>
+       </section>
+
+   </div>
+
+   <footer>
+       <div class="container">
+           <p>© 2026 Colegio "LA PRIMERA". Desarrollado profesionalmente.</p>
+           <p style="font-size: 0.8rem;">Calle de la Educación #100, Distrito Escolar Central</p>
+           <div class="socials">
+               <a href="#"><i class="fa-brands fa-facebook"></i></a>
+               <a href="#"><i class="fa-brands fa-youtube"></i></a>
+               <a href="#"><i class="fa-brands fa-instagram"></i></a>
+           </div>
+       </div>
+   </footer>
+
+   <script>
+       function navegarA(idSeccion) {
+           // 1. Ocultar todas las páginas removiendo la clase activa
+           var paginas = document.querySelectorAll('.page-section');
+           for (var i = 0; i < paginas.length; i++) {
+               paginas[i].classList.remove('active-page');
+           }
+
+           // 2. Quitar la línea debajo de todos los botones de la navegación
+           var botones = document.querySelectorAll('nav a');
+           for (var j = 0; j < botones.length; j++) {
+               botones[j].classList.remove('active');
+           }
+
+           // 3. Mostrar la pantalla solicitada
+           var seccionDestino = document.getElementById(idSeccion);
+           if (seccionDestino) {
+               seccionDestino.classList.add('active-page');
+           }
+
+           // 4. Marcar como activo el botón del menú correspondiente
+           var botonActivo = document.getElementById('btn-' + idSeccion);
+           if (botonActivo) {
+               botonActivo.classList.add('active');
+           }
+
+           // 5. Reiniciar scroll al tope de la ventana
+           window.scrollTo(0, 0);
+       }
+
+       // Procesamiento del Formulario de Contacto
+       document.getElementById('contactForm').addEventListener('submit', function(e) {
+           e.preventDefault();
+           
+           var btn = document.querySelector('.btn-submit');
+           var alertBox = document.getElementById('successMessage');
+           
+           btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Procesando Envío...';
+           btn.disabled = true;
+
+           setTimeout(function() {
+               btn.innerHTML = 'Formulario Enviado';
+               btn.style.backgroundColor = '#2b6cb0';
+               alertBox.style.display = 'block';
+               document.getElementById('contactForm').reset();
+           }, 1200);
+       });
+   </script>
+</body>
+</html>
